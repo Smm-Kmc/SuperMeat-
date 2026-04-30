@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>סופר מיט מהדרין</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--r:#C0001A;--rd:#8B0013;--rg:rgba(192,0,26,.18);--rs:rgba(192,0,26,.07);--rb:rgba(192,0,26,.22);--bg:#F9F6F2;--w:#fff;--b3:#F2EDE7;--dk:#0F0A06;--ink:#18100A;--ink2:#3A2D22;--mu:#8A7868;--fa:#C8BAB0;--ru:rgba(60,35,15,.10);--sh:0 2px 14px rgba(50,25,5,.09)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);font-family:'Heebo',Arial,sans-serif;direction:rtl;color:var(--ink);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+::-webkit-scrollbar{display:none}
+button,input{font-family:inherit;border:none;outline:none;background:none;cursor:pointer}
+.screen{display:none;flex-direction:column;min-height:100dvh}
+.screen.on{display:flex}
+.nav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;padding:13px 18px;background:rgba(249,246,242,.93);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--ru)}
+.nav-back{width:36px;height:36px;border-radius:50%;background:var(--b3);border:1px solid var(--ru);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mu);flex-shrink:0}
+.nav-title{flex:1;font-size:17px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ktag{font-size:10px;font-weight:700;letter-spacing:.07em;color:var(--r);background:var(--rs);border:1px solid var(--rb);padding:3px 10px;border-radius:20px;flex-shrink:0}
+.hero{background:#0F0A06;background-image:radial-gradient(ellipse 75% 55% at 50% 0%,rgba(192,0,26,.26) 0%,transparent 68%);padding:46px 22px 38px;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--rb) 50%,transparent)}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(192,0,26,.88);background:rgba(192,0,26,.1);border:1px solid rgba(192,0,26,.22);padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.kdot{width:6px;height:6px;border-radius:50%;background:var(--r);display:inline-block;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.55)}}
+.hero h1{font-size:48px;font-weight:800;line-height:.98;letter-spacing:-.025em;color:#fff;margin-bottom:12px}
+.hero h1 span{color:var(--r);display:block}
+.hero p{font-size:14px;font-weight:300;color:rgba(255,255,255,.45);line-height:1.7;max-width:300px}
+.rline{height:1px;background:linear-gradient(90deg,transparent,var(--rb) 50%,transparent);margin:0 22px}
+.pills{display:flex;gap:8px;padding:13px 18px;overflow-x:auto;white-space:nowrap;background:var(--w);border-bottom:1px solid var(--ru)}
+.pill{flex-shrink:0;font-size:11px;font-weight:500;color:var(--mu);background:var(--b3);border:1px solid var(--ru);padding:5px 13px;border-radius:20px}
+.hbody{padding:20px 16px 130px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fa);margin-bottom:14px}
+.greeting{font-size:14px;color:var(--mu);margin-bottom:14px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ccard{background:var(--w);border:1px solid var(--ru);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--sh);transition:transform .22s,border-color .22s,box-shadow .22s}
+.ccard:active{transform:scale(.97)}
+.cimg{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--b3);display:block}
+.cfoot{padding:11px 12px 13px}
+.cname{font-size:14px;font-weight:700;color:var(--ink);line-height:1.25}
+.carr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font-size:11px;margin-top:7px}
+.plist{padding:14px 16px 140px;display:flex;flex-direction:column;gap:12px}
+.pc{background:var(--w);border:1.5px solid var(--ru);border-radius:18px;overflow:hidden;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
+.pc.sel{border-color:var(--r);box-shadow:0 0 0 3px var(--rs)}
+.pimgw{position:relative}
+.pimg{width:100%;height:185px;object-fit:cover;background:var(--b3);display:block}
+.pcheck{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--r);color:#fff;display:none;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.pc.sel .pcheck{display:flex}
+.pbody{padding:13px 14px 0}
+.pname{font-size:16px;font-weight:800;color:var(--ink);line-height:1.2;margin-bottom:2px}
+.pw{font-size:11px;font-weight:600;color:var(--r)}
+.pdesc{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.16,1,.3,1)}
+.pdesc.op{max-height:600px}
+.pdin{padding:9px 14px 4px}
+.pdtxt{font-size:13px;color:var(--ink2);line-height:1.75;font-weight:300;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.fact{background:var(--b3);border:1px solid var(--ru);border-radius:8px;padding:7px 9px}
+.fl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fa);margin-bottom:2px}
+.fv{font-size:12px;font-weight:600;color:var(--ink2)}
+.pfoot{display:flex;align-items:center;justify-content:space-between;padding:11px 14px 13px;border-top:1px solid var(--ru);margin-top:10px}
+.pmain{font-size:22px;font-weight:800;color:var(--ink);line-height:1}
+.punit{font-size:11px;color:var(--mu);margin-top:2px}
+.pacts{display:flex;align-items:center;gap:8px}
+.binfo{height:34px;padding:0 12px;border-radius:8px;background:var(--b3);border:1px solid var(--ru);font-size:12px;font-weight:600;color:var(--mu)}
+.badd{height:38px;padding:0 18px;border-radius:8px;background:var(--r);color:#fff;font-size:14px;font-weight:700;box-shadow:0 3px 10px var(--rg)}
+.badd:active{transform:scale(.96)}
+.qty{display:flex;align-items:center;background:var(--b3);border:1px solid var(--ru);border-radius:8px;overflow:hidden}
+.qb{width:34px;height:34px;font-size:18px;color:var(--mu);display:flex;align-items:center;justify-content:center;font-weight:300}
+.qn{min-width:28px;text-align:center;font-size:14px;font-weight:800;color:var(--ink)}
+.flt{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(110px);width:calc(100% - 32px);max-width:440px;opacity:0;pointer-events:none;z-index:90;transition:transform .42s cubic-bezier(.32,.72,0,1),opacity .3s}
+.flt.vis{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:all}
+.flti{background:#0F0A06;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 0 1px var(--rb),0 20px 50px rgba(0,0,0,.35);cursor:pointer}
+.fbadge{width:28px;height:28px;border-radius:50%;background:var(--r);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}
+.flbl{font-size:14px;font-weight:700;color:#fff;line-height:1}
+.fsub{font-size:11px;color:rgba(255,255,255,.3);margin-top:2px}
+.fprice{background:var(--r);border-radius:10px;padding:9px 16px;font-size:15px;font-weight:800;color:#fff}
+.rv{padding:16px 16px 10px;flex:1;display:flex;flex-direction:column;gap:10px}
+.slbl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fa);margin-bottom:4px}
+.ci{display:flex;align-items:center;gap:11px;background:var(--w);border:1px solid var(--ru);border-radius:12px;padding:11px 14px;box-shadow:var(--sh)}
+.cithumb{width:50px;height:50px;border-radius:10px;object-fit:cover;background:var(--b3);flex-shrink:0}
+.ciname{font-size:14px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cimeta{font-size:11px;color:var(--mu);margin-top:2px}
+.ciprice{font-size:15px;font-weight:800;color:var(--ink);flex-shrink:0}
+.cidel{font-size:18px;color:var(--fa);padding:4px;flex-shrink:0}
+.tcard{background:#0F0A06;border-radius:18px;padding:16px 18px;background-image:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(192,0,26,.16) 0%,transparent 70%)}
+.tr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.tr:last-child{border:none}
+.trl{font-size:13px;color:rgba(255,255,255,.4)}
+.trr{font-size:14px;font-weight:600;color:#fff}
+.trgl{font-size:18px;font-weight:700;color:#fff}
+.trgr{font-size:22px;font-weight:900;color:var(--r)}
+.fbody{flex:1;padding:28px 20px 10px;display:flex;flex-direction:column}
+.ftitle{font-size:34px;font-weight:800;color:var(--ink);line-height:1.05;margin-bottom:8px}
+.fsub2{font-size:14px;font-weight:300;color:var(--mu);line-height:1.7;margin-bottom:26px}
+.flabel{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fa);margin-bottom:6px}
+.finput{width:100%;padding:14px 16px;background:var(--w);border:1.5px solid var(--ru);border-radius:12px;font-size:15px;color:var(--ink);-webkit-appearance:none;margin-bottom:14px}
+.finput:focus{border-color:var(--rb);box-shadow:0 0 0 3px var(--rs);outline:none}
+.notice{background:var(--rs);border:1px solid var(--rb);border-radius:12px;padding:13px 16px;margin-top:8px;font-size:13px;color:#6B0010;line-height:1.65}
+.bwrap{padding:0 16px 44px;display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.bmain{width:100%;padding:16px;border-radius:12px;background:var(--r);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 18px var(--rg)}
+.bmain:active{transform:scale(.99)}
+.bsec{width:100%;padding:14px;border-radius:12px;background:var(--b3);border:1.5px solid var(--ru);font-size:14px;font-weight:600;color:var(--mu)}
+.bdark{background:#0F0A06;box-shadow:none}
+.swrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px 80px;text-align:center}
+.smark{width:96px;height:96px;border-radius:50%;background:var(--r);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:24px;box-shadow:0 8px 30px var(--rg);animation:pop .46s cubic-bezier(.32,.72,0,1) both}
+@keyframes pop{0%{transform:scale(0);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.stitle{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:10px}
+.ssub{font-size:14px;color:var(--mu);line-height:1.7;max-width:280px;font-weight:300;margin-bottom:24px}
+.receipt{width:100%;background:var(--w);border:1px solid var(--ru);border-radius:16px;overflow:hidden;margin-bottom:14px;text-align:right;box-shadow:var(--sh)}
+.rrow{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--ru)}
+.rrow:last-child{border:none}
+.rrl{font-size:13px;color:var(--mu)}
+.rrr{font-size:13px;font-weight:700;color:var(--ink)}
+.rrgl{font-size:15px;font-weight:700;color:var(--ink)}
+.rrgr{font-size:17px;font-weight:900;color:var(--r)}
+.rbox{width:100%;background:var(--b3);border:1px solid var(--ru);border-radius:12px;padding:15px 17px;margin-bottom:20px;text-align:right}
+.rbox h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.rbox p{font-size:13px;color:var(--ink2);line-height:1.72;font-weight:300}
+.rbox strong{font-weight:700;color:var(--r)}
+</style>
+</head>
+<body>
+<div id="s0" class="screen on">
+  <div class="hero">
+    <div class="kicker"><span class="kdot"></span>גלאט כשר · קפריסין · מהדרין</div>
+    <h1>סופר מיט<span>מהדרין.</span></h1>
+    <p>בשר כשר פרימיום, קפוא בשיא הטריות — משלוח עד הבית בכל רחבי קפריסין.</p>
+  </div>
+  <div class="rline"></div>
+  <div class="pills">
+    <span class="pill">קפוא-טרי</span>
+    <span class="pill">גלאט מהדרין</span>
+    <span class="pill">משלוח לכל קפריסין</span>
+    <span class="pill">+357 97444640</span>
+    <span class="pill">לימסול</span>
+  </div>
+  <div class="hbody">
+    <div id="greeting" class="greeting" style="display:none"></div>
+    <p class="eyebrow">בחרו קטגוריה</p>
+    <div class="cgrid" id="catGrid"></div>
+  </div>
+</div>
+<div id="s1" class="screen">
+  <div class="nav">
+    <button class="nav-back" onclick="go(0)">›</button>
+    <span class="nav-title" id="navTitle"></span>
+    <span class="ktag">כשר</span>
+  </div>
+  <div class="plist" id="plist"></div>
+</div>
+<div id="s2" class="screen">
+  <div class="nav">
+    <button class="nav-back" onclick="go(1)">›</button>
+    <span class="nav-title">סיכום הזמנה</span>
+  </div>
+  <div class="rv" id="rv"></div>
+  <div class="bwrap">
+    <button class="bmain" id="continuebtn" onclick="handleContinue()">המשך</button>
+    <button class="bsec" onclick="go(1)">הוסף עוד מוצרים</button>
+  </div>
+</div>
+<div id="s3" class="screen">
+  <div class="nav">
+    <button class="nav-back" onclick="go(2)">›</button>
+    <span class="nav-title">פרטים</span>
+  </div>
+  <div class="fbody">
+    <h2 class="ftitle">רק פעם<br/>אחת.</h2>
+    <p class="fsub2">נשמור את הפרטים שלך — בפעם הבאה לא נשאל שוב.</p>
+    <label class="flabel">שם מלא</label>
+    <input class="finput" id="fname" type="text" placeholder="למשל: משה כהן" autocorrect="off"/>
+    <label class="flabel">אימייל לחשבונית</label>
+    <input class="finput" id="femail" type="email" placeholder="your@email.com" autocapitalize="none"/>
+    <div class="notice">נשמור את הפרטים שלך במכשיר. בפעם הבאה — הזמנה בלחיצה אחת.</div>
+  </div>
+  <div class="bwrap">
+    <button class="bmain bdark" onclick="handleSend()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      שלח הזמנה בוואטסאפ
+    </button>
+  </div>
+</div>
+<div id="s4" class="screen">
+  <div class="swrap">
+    <div class="smark">✓</div>
+    <h2 class="stitle">ההזמנה נשלחה!</h2>
+    <p class="ssub">קיבלנו את הזמנתך. נחזור אליך בוואטסאפ עם הסכום הסופי, פרטי תשלום ואישור כתובת.</p>
+    <div class="receipt" id="receipt"></div>
+    <div class="rbox">
+      <h4>מה קורה עכשיו?</h4>
+      <p>נחזור אליך בוואטסאפ עם:<br/>— <strong>אישור ההזמנה</strong> ורשימת המוצרים<br/>— <strong>הסכום הסופי</strong> כולל דמי משלוח<br/>— <strong>פרטי תשלום</strong> (ביט / פיי בוקס / העברה)<br/>— <strong>אישור כתובת</strong> למשלוח<br/>— <strong>חשבונית</strong> לאימייל שמסרת</p>
+    </div>
+    <button class="bmain" style="max-width:200px" onclick="reset()">הזמן שוב</button>
+  </div>
+</div>
+<div class="flt" id="flt">
+  <div class="flti" onclick="go(2)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="fbadge" id="fbadge">0</div>
+      <div><div class="flbl">צפה בהזמנה</div><div class="fsub" id="fsub">0 פריטים</div></div>
+    </div>
+    <div class="fprice" id="fprice">€0.00</div>
+  </div>
+</div>
+<script>
+const WA='35797444640';
+const CATS=[
+{id:'beef',name:'בקר כשר',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/2-2-300x300.png'},
+{id:'chicken',name:'עוף כשר',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/1-2-300x300.png'},
+{id:'lamb',name:'כבש כשר',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/3-2-300x300.png'},
+{id:'deli',name:'מעדניה ונקניקיות',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/12/kosher-7-300x300.png'},
+{id:'spices',name:'תבלינים כשרים',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/kosher-2-300x300.png'},
+{id:'wine',name:'אלכוהול כשר',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/kosher-wine3-300x300.png'},
+];
+const P={
+beef:[
+{id:1,name:'אסאדו ללא עצם FROHWEINS',w:'600–900 גרם',price:32.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/76-300x300.png',cook:'קדירה 3–4 שעות',best:'שבת, חמין, תבשיל',taste:'עשיר, חמאתי',serves:'2–3 אנשים',desc:'נתח מס׳ 9, קשתית ללא עצם. שומני ועשיר — בבישול ארוך הופך לעסיסי ומלא טעמים. המלך של שולחן השבת.'},
+{id:2,name:'אסאדו עם עצם FROHWEINS',w:'400–900 גרם',price:27.70,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/77-300x300.png',cook:'בישול 3+ שעות',best:'חמין, קדירה',taste:'עמוק, עשיר',serves:'2 אנשים',desc:'אסאדו קלאסי עם עצם ארוכה שמעצימה את הטעם. מתרכך להפליא בבישול ממושך.'},
+{id:3,name:'בריסקט FROHWEINS',w:'800 גרם–1.2 ק"ג',price:32.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/kosher-8-300x300.png',cook:'צלי 4–5 שעות ב-160°',best:'ראש השנה, יו"ט',taste:'עשיר, נמס בפה',serves:'4–6 אנשים',desc:'חזה בקר (נתח מס׳ 3) — הנתח החגיגי. עשיר בקולגן ושומן. בישול ארוך הופך אותו לרך ועסיסי.'},
+{id:4,name:'נקניקיות קוקטייל בקר',w:'340–350 גרם',price:14.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/5-300x300.png',cook:'מחבת 6 דק׳',best:'מסיבות, ילדים, BBQ',taste:'עסיסי, בשרי',serves:'2–3 מנות',desc:'עסיסיות ומלאות טעם. הראשונות שנגמרות בכל אירוע.'},
+{id:5,name:'קופטה קבב בקר',w:'350 גרם',price:14.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/6-300x300.png',cook:'גריל 10–12 דק׳',best:'BBQ, פיתה, אורז',taste:'מתובל, עסיסי',serves:'2 אנשים',desc:'קבבים מתובלים בתבלינים מסורתיים — כמון, כוסברה ועשבי תיבול.'},
+{id:6,name:'צוואר בקר',w:'מחיר לק"ג',price:20.00,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/11-300x300.png',cook:'בישול 4–5 שעות',best:'חמין, קדרה, קציצות',taste:'עמוק, בשרי',serves:'4–6 אנשים',desc:'נתח מס׳ 10 — גדול, שרירי ובעל טעם נפלא. מעולה לחמין ותבשיל קדרה.'},
+{id:7,name:'נקניקיות בקר (וינה)',w:'430 גרם',price:14.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/35-300x300.png',cook:'מחבת 8 דק׳',best:'כלב-חם, ארוחה מהירה',taste:'קלאסי, עסיסי',serves:'2–3 אנשים',desc:'נקניקיות בקר כשרות קלאסיות. מהירות להכנה ואהובות על כולם.'},
+{id:8,name:'שריר זרוע FROHWEINS',w:'800 גרם–1.1 ק"ג',price:32.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/kosher-6-300x300.png',cook:'בישול 3–4 שעות',best:'אוסו בוקו, קדרה',taste:'עשיר, ג\'לטיני',serves:'2–3 אנשים',desc:'שריר זרוע (נתח מס׳ 8) — רקמת החיבור מתפרקת ומוסיפה ג\'לטין לתבשיל.'},
+{id:9,name:'לשון בקר',w:'1–1.5 ק"ג',price:41.25,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/12/kosher-6-300x300.png',cook:'בישול 2.5–3 שעות',best:'מגש מעדנייה, שבת',taste:'עדין, עשיר',serves:'4–5 אנשים',desc:'מהנתחים הכי עדינים ועשירים. רכות מושלמת. מנת פתיחה מרשימה לכל שולחן.'},
+{id:10,name:'ביפטק EUROGLATT',w:'400–700 גרם',price:28.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/Bifteck-300x300.png',cook:'3 דק׳ לכל צד',best:'סטייק, כריך',taste:'נקי, רזה, בשרי',serves:'1–2 אנשים',desc:'נתח בקר רזה וקלאסי. מרקם רך וטעם נקי. מתאים לסטייקים דקים וכריכים חמים.'},
+{id:11,name:'צ\'אק פלאפ',w:'700 גרם–1 ק"ג',price:30.00,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/Chuck-Flap-300x300.png',cook:'תנור / בישול ארוך',best:'תבשיל, סטייק',taste:'עשיר, עמוק',serves:'2–3 אנשים',desc:'נתח עסיסי מהכתף, עשיר בשומן. טעם בקרי חזק שמתפתח בבישול איטי.'},
+{id:12,name:'צ\'אק סטייק FROHWEINS',w:'700–900 גרם',price:32.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/kosher-9-300x300.png',cook:'גריל / מחבת מדיום',best:'שבת, BBQ',taste:'בשרי, עמוק',serves:'2–3 אנשים',desc:'נתח כתף עשיר בטעם ושיש טבעי. נהדר לגריל או מחבת עד מדיום.'},
+{id:13,name:'פילה מדומה FROHWEINS',w:'700 גרם–1 ק"ג',price:36.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/kosher-4-300x300.png',cook:'תנור / בישול איטי',best:'צלי, תבשיל',taste:'רזה, בשרי',serves:'2–3 אנשים',desc:'צ\'אק טנדר — נתח רזה ובשרני מהכתף. מושלם לצלי ארוך.'},
+{id:14,name:'המבורגר בקר דלוקס ×2',w:'300 גרם',price:15.00,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/4-300x300.png',cook:'גריל 4–5 דק׳ לצד',best:'BBQ, ארוחת שבוע',taste:'עסיסי, בשרי',serves:'2 אנשים',desc:'2 המבורגרים מבקר איכותי — שילוב מושלם של טעם ועסיסיות.'},
+{id:15,name:'אנטריקוט על העצם EUROGLATT',w:'550–750 גרם',price:40.00,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/3-300x300.png',cook:'גריל חם / צריבה הפוכה',best:'ארוחה חגיגית',taste:'עשיר, פרימיום',serves:'1–2 אנשים',desc:'פרימיום עם שיש טבעי. העצם מעצימה את הטעם. מושלם לגריל בחום גבוה.'},
+{id:16,name:'אנטריקוט סטייק FROHWEINS',w:'200–350 גרם',price:49.50,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/kosher-10-300x300.png',cook:'גריל / מחבת ברזל',best:'ארוחה מיוחדת',taste:'פרימיום, עשיר',serves:'1 אדם',desc:'הנתח הפרימיום עתיר השיש. איכות של מסעדה בביתכם.'},
+{id:17,name:'גולאש בקר',w:'מחיר לק"ג',price:19.50,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/10-300x300.png',cook:'בישול 2.5–3 שעות',best:'גולאש, קדרה',taste:'עשיר, ארומטי',serves:'4 אנשים',desc:'נתח מס׳ 5 מהכתף, אידיאלי לבישול ארוך. יוצר תבשיל עשיר וארומטי.'},
+{id:18,name:'נקניקיות לינקולנשייר',w:'430 גרם',price:14.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/2-1-300x300.png',cook:'גריל / מחבת',best:'בוקר אנגלי',taste:'עשבי תיבול, עסיסי',serves:'2–3 אנשים',desc:'טעם בריטי אמיתי — עם עשבי תיבול ומרווה.'},
+{id:19,name:'מח עצם FROHWEINS',w:'700–800 גרם',price:15.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/kosher-6-1-300x300.png',cook:'תנור 20 דק׳ ב-220°',best:'סטייק, מרק',taste:'קרמי, עשיר',serves:'2 אנשים',desc:'עשיר, קרמי ומלא טעם עמוק. שדרוג מושלם לסטייקים ומרקים.'},
+{id:20,name:'קציצות בקר',w:'מחיר לק"ג',price:21.00,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/kosher-5-2-300x300.png',cook:'תנור / מחבת',best:'ארוחה משפחתית',taste:'עסיסי, בשרי',serves:'3–4 אנשים',desc:'מבשר בקר טרי ואיכותי, טחון במרקם הנכון. מוכנות לבישול.'},
+{id:21,name:'נקניקיות מרגז',w:'450 גרם',price:15.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/kosher-7-300x300.png',cook:'גריל / מחבת',best:'BBQ, מנה ראשונה',taste:'מתובל, חריף-עדין',serves:'2–3 אנשים',desc:'מהמטבח הצפון-אפריקני. חריפות עדינות עם תיבול מיוחד.'},
+{id:22,name:'בשר טחון FROHWEINS',w:'500 גרם',price:27.60,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/12-300x300.png',cook:'גריל / מחבת / תנור',best:'כל מנה',taste:'עסיסי, מלא טעם',serves:'2–3 אנשים',desc:'בקר טחון איכותי עם אחוז שומן מאוזן. לבורגרים, קציצות ובולונז.'},
+{id:23,name:'צלי כתף FROHWEINS',w:'700 גרם–1 ק"ג',price:36.50,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/kosher-3-300x300.png',cook:'צלי 3–4 שעות',best:'שבת, חג',taste:'עסיסי, נמס',serves:'3–4 אנשים',desc:'בשר מושלם לבישול ארוך. עסיסי ורך, סופג טעמים נהדר.'},
+{id:24,name:'נקניקיות צ\'וריסו',w:'450 גרם',price:15.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/22-300x300.png',cook:'גריל / מחבת / עישון',best:'BBQ, מנה ראשונה',taste:'עשיר, ארומטי',serves:'2–3 אנשים',desc:'סגנון אמריקני-דרומי. תיבול עשיר ולא חריף.'},
+{id:25,name:'כתף בקר — אויסטר בלייד',w:'1–1.3 ק"ג',price:36.80,unit:'יחידה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/Chuck-Flap-300x300.png',cook:'בישול ארוך / קדרה',best:'תבשיל, אסאדו',taste:'בשרי, עשיר',serves:'3–4 אנשים',desc:'נתח מס׳ 5 עם רצועת ג\'לטין שמוסיפה עסיסיות בבישול.'},
+],
+chicken:[
+{id:30,name:'חזה עוף EURO GLATT',w:'900 גרם–1.1 ק"ג',price:15.00,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/5-300x300.png',cook:'גריל 6 דק׳ / תנור 22 דק׳',best:'שניצל, גריל',taste:'נקי, עדין',serves:'2–3 אנשים',desc:'חזה עוף רזה, רך ועשיר בחלבון. לשניצל, גריל, אפייה — טעם נקי ומרקם נהדר.'},
+{id:31,name:'חזה לשניצל FROHWEINS',w:'400–500 גרם',price:17.00,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/10/ChatGPT-Image-Oct-10-2025-at-12_49_06-AM-300x300.png',cook:'טיגון 3–4 דק׳ לצד',best:'שניצל קלאסי',taste:'קריספי, עסיסי',serves:'2 אנשים',desc:'פרוס דק ואחיד לשניצל מושלם. מתאים לטיגון, אפייה או אייר-פרייר.'},
+{id:32,name:'חזה עוף FROHWEINS',w:'700 גרם–1 ק"ג',price:16.50,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/5-300x300.png',cook:'גריל / תנור / מחבת',best:'כל מנת עוף',taste:'נקי, עסיסי',serves:'2–3 אנשים',desc:'חזה עוף מ-FROHWEINS — מותג אמין. רזה, רך ועשיר בחלבון.'},
+{id:33,name:'המבורגר עוף ×4',w:'470–490 גרם',price:12.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/kosher-2-300x300.png',cook:'גריל 5 דק׳ לצד',best:'BBQ, ארוחה מהירה',taste:'עסיסי, טעים',serves:'2–4 אנשים',desc:'4 המבורגרי עוף כשרים — עסיסיים ועשירים בחלבון.'},
+{id:34,name:'נקניקיות קוקטייל עוף',w:'340–350 גרם',price:12.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/3-300x300.png',cook:'מחבת 5 דק׳',best:'ילדים, מסיבות',taste:'עדין, עסיסי',serves:'2–3 מנות',desc:'בגודל ביס, עסיסיות ומלאות טעם. מוכנות תוך דקות.'},
+{id:35,name:'שוקיים עוף',w:'850 גרם–1.2 ק"ג',price:10.90,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/15-300x300.png',cook:'תנור 35 דק׳',best:'שבת, BBQ',taste:'עשיר, עסיסי',serves:'3–4 אנשים',desc:'עשירים בטעם ונשארים עסיסיים. לוקחים מרינדות מצוין.'},
+{id:36,name:'כרעיים FROHWEINS',w:'600–900 גרם',price:14.50,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/16-300x300.png',cook:'תנור 40 דק׳ ב-200°',best:'שבת, ארוחת ערב',taste:'עשיר, עור פריך',serves:'2 אנשים',desc:'ירך ושוק ביחד. עור פריך מושלם, בשר לח ועסיסי.'},
+{id:37,name:'צוואר עוף EURO GLATT',w:'מחיר לק"ג',price:6.00,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/04/kosher-3-300x300.png',cook:'בישול 2+ שעות',best:'מרק, חמין',taste:'עשיר, עמוק',serves:'מעשיר כל סיר',desc:'הכוכב הסודי של כל סיר. מוסיף עומק מדהים למרק ולתבשיל.'},
+{id:38,name:'פרגית ללא עור EURO GLATT',w:'1–1.3 ק"ג',price:17.00,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/4-300x300.png',cook:'מחבת 4 דק׳ לצד',best:'שניצל, גריל, WOK',taste:'עסיסי, טעים',serves:'3–4 אנשים',desc:'ירך עוף מפולטרת ללא עצמות. עסיסית ורכה יותר מחזה.'},
+],
+lamb:[
+{id:50,name:'המבורגר כבש דלוקס ×2',w:'300 גרם',price:15.00,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/13-300x300.png',cook:'גריל 4–5 דק׳ לצד',best:'BBQ, גורמה',taste:'כבשי, מתובל',serves:'2 אנשים',desc:'2 המבורגרי כבש כשרים. עסיסיים ומשביעים. עם טחינה ובצל טרי.'},
+{id:51,name:'צלעות כבש FROHWEINS',w:'700 גרם–1 ק"ג',price:46.00,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/kosher-2-300x300.png',cook:'2–3 דק׳ לצד',best:'יו"ט, ארוחה מיוחדת',taste:'עדין, כבשי, פרימיום',serves:'2–3 אנשים',desc:'מ-8 הצלעות הראשונות — הכי טעימות. 2–3 דקות צריבה במחבת לוהטת.'},
+{id:52,name:'שוק טלה FROHWEINS',w:'600–900 גרם',price:37.50,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/3-1-300x300.png',cook:'בישול ארוך 3 שעות',best:'שבת, יו"ט',taste:'עשיר, נמס',serves:'1–2 ליחידה',desc:'מנוקים ומוכנים לבישול. מושלמים לצלייה ביין אדום ועשבי תיבול.'},
+{id:53,name:'שומן טלה (ליה) FROHWEINS',w:'2–3 ק"ג',price:13.50,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/14-300x300.png',cook:'ערבוב עם בשר טחון',best:'קציצות, BBQ, סטייק',taste:'עשיר, ייחודי',serves:'משדרג כל מנה',desc:'סוד המטבח המזרח-תיכוני. מערבבים עם בשר טחון לקציצות הכי עסיסיות.'},
+{id:54,name:'קופטה כבש',w:'350 גרם',price:15.75,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/12/kosher-4-300x300.png',cook:'גריל 10–12 דק׳',best:'BBQ, פיתה',taste:'מתובל, עסיסי, כבשי',serves:'2 אנשים',desc:'כבש טחון מתובל בתערובת מזרח-תיכונית. עם טחינה, סלט קצוץ ופיתה חמה.'},
+{id:55,name:'צוואר טלה FROHWEINS',w:'800 גרם–1 ק"ג',price:30.80,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/27-300x300.png',cook:'בישול 3–4 שעות',best:'חמין, קדרה',taste:'עמוק, נמס',serves:'3–4 אנשים',desc:'אחד הנתחים הכי טעימים והמשתלמים. מתפרק לרכות מוחלטת בבישול ארוך.'},
+{id:56,name:'נקניקיות כבש',w:'430 גרם',price:15.00,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/11-300x300.png',cook:'גריל 10–12 דק׳',best:'BBQ, פיתה',taste:'כבשי, עשבי תיבול',serves:'2 אנשים',desc:'אופי ים-תיכוני מובהק — עשבי תיבול ותבלינים. מעולות על הגריל.'},
+{id:57,name:'כתף טלה',w:'1.5–2 ק"ג',price:39.90,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/06/kosher-3-300x300.png',cook:'תנור 4–5 שעות ב-160°',best:'יו"ט, חג, אירוע',taste:'מדהים, נמס, חגיגי',serves:'4–6 אנשים',desc:'מנה מרכזית לימי חג. 4–5 שעות בתנור נמוך והיא נופלת מהעצם.'},
+{id:58,name:'בשר כבש טחון FROHWEINS',w:'400–600 גרם',price:34.50,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/12-300x300.png',cook:'גריל / מחבת / תנור',best:'קופטה, קציצות',taste:'עשיר, כבשי',serves:'2–3 אנשים',desc:'כבש טחון כשר עם יחס שומן-בשר אידיאלי לקציצות וממולאים.'},
+],
+deli:[
+{id:70,name:'נקניקיות קוקטייל בקר',w:'340–350 גרם',price:14.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/5-300x300.png',cook:'מחבת 6 דק׳',best:'אירוע, ילדים',taste:'עסיסי, בשרי',serves:'2–3 מנות',desc:'הראשונות שנגמרות בכל אירוע.'},
+{id:71,name:'נקניקיות בקר (וינה)',w:'430 גרם',price:14.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/35-300x300.png',cook:'מחבת 8 דק׳',best:'כלב-חם, ביצים',taste:'קלאסי, עסיסי',serves:'2–3 אנשים',desc:'נקניקיות בקר וינאיות קלאסיות. שמרו תמיד בהקפאה.'},
+{id:72,name:'נקניקיות קוקטייל עוף',w:'340–350 גרם',price:12.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/3-300x300.png',cook:'מחבת 5 דק׳',best:'ילדים, אירוע',taste:'עדין, עסיסי',serves:'2–3 מנות',desc:'קלות יותר, מהירות יותר. ילדים מתים עליהן.'},
+{id:73,name:'נקניקיות כבש',w:'430 גרם',price:15.00,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/11-300x300.png',cook:'גריל 10–12 דק׳',best:'BBQ, פיתה',taste:'כבשי, מתובל',serves:'2 אנשים',desc:'אופי ים-תיכוני — עשבי תיבול ותבלינים. גריל עד שהעור מבעבע.'},
+{id:74,name:'נקניקיות לינקולנשייר',w:'430 גרם',price:14.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/08/2-1-300x300.png',cook:'גריל / מחבת',best:'בוקר אנגלי',taste:'עשבי תיבול, בריטי',serves:'2–3 אנשים',desc:'טעם בריטי אמיתי עם עשבי תיבול ומרווה.'},
+{id:75,name:'מרגז',w:'450 גרם',price:15.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/kosher-7-300x300.png',cook:'גריל / מחבת',best:'BBQ, מנה ראשונה',taste:'מתובל, חריף-עדין',serves:'2–3 אנשים',desc:'מהמטבח הצפון-אפריקני. חריפות עדינות עם תיבול מיוחד.'},
+{id:76,name:'נקניקיות צ\'וריסו',w:'450 גרם',price:15.90,unit:'חבילה',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/01/22-300x300.png',cook:'גריל / מחבת / עישון',best:'BBQ',taste:'ארומטי, עשיר',serves:'2–3 אנשים',desc:'סגנון אמריקני-דרומי. תיבול עשיר ולא חריף.'},
+{id:77,name:'קציצות בקר',w:'מחיר לק"ג',price:21.00,unit:'ק"ג',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/kosher-5-2-300x300.png',cook:'תנור / מחבת',best:'ארוחה משפחתית',taste:'עסיסי, בשרי',serves:'3–4 אנשים',desc:'תערובת מושלמת של בשר בקר טרי. מוכנות לבישול.'},
+],
+spices:[
+{id:80,name:'בהרט',w:'צנצנת ~80 גרם',price:4.70,unit:'צנצנת',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/11-300x300.png',cook:'שפשוף לפני בישול',best:'בשר, תבשיל, מרק',taste:'חם, ארומטי, מורכב',serves:'~30 שימושים',desc:'תערובת תבלינים עשירה שמוסיפה עומק וחמימות לכל מנה. חובה בכל מטבח.'},
+{id:81,name:'תבלין על-האש וסטייק',w:'צנצנת ~80 גרם',price:4.70,unit:'צנצנת',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/10-300x300.png',cook:'שפשוף 30 דק׳ לפני גריל',best:'סטייקים, BBQ',taste:'מעושן, חזק, מתובל',serves:'~30 שימושים',desc:'פפריקה מעושנת, שום, פלפל שחור. הכל שצריך לקרסט מושלם.'},
+],
+wine:[
+{id:90,name:'Aime Arnoux Vacqueyras',w:'750 מ"ל',price:22.90,unit:'בקבוק',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/23-300x300.png',cook:'מזיגה 30 דק׳ לפני',best:'בשר אדום, שבת, יו"ט',taste:'פירות כהים, פלפל',serves:'2–3 כוסות',desc:'יין צרפתי עוצמתי — שילוב סירה וגרנאש. גוף עשיר וסיומת ארוכה.'},
+{id:91,name:'Baron de Valmy',w:'750 מ"ל',price:9.90,unit:'בקבוק',img:'https://supermeatmehadrin.com/wp-content/uploads/2025/03/21-300x300.png',cook:'הגשה ב-16–17°',best:'שבת, ארוחה משפחתית',taste:'פרי אדום, חלק, קל',serves:'2–3 כוסות',desc:'קלאסיקה צרפתית כשרה! חלק ובינוני-גוף. נגיעות פרי וסיומת רכה.'},
+],
+};
+let cart={},activeCat=null,openD={};
+let savedName=localStorage.getItem('smm_n')||'';
+let savedEmail=localStorage.getItem('smm_e')||'';
+(function(){
+  if(savedName){const g=document.getElementById('greeting');g.textContent='שלום '+savedName+', מה תרצו להזמין היום?';g.style.display='block';}
+  document.getElementById('catGrid').innerHTML=CATS.map(c=>`<div class="ccard" onclick="openCat('${c.id}')"><img class="cimg" src="${c.img}" alt="${c.name}" onerror="this.style.opacity=0"/><div class="cfoot"><div class="cname">${c.name}</div><div class="carr">‹</div></div></div>`).join('');
+})();
+function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');window.scrollTo(0,0);if(n===2)renderReview();}
+function openCat(id){activeCat=id;const cat=CATS.find(c=>c.id===id);document.getElementById('navTitle').textContent=cat.name;document.getElementById('plist').innerHTML=(P[id]||[]).map(p=>buildCard(p)).join('');go(1);}
+function buildCard(p){const sel=!!cart[p.id],qty=cart[p.id]?.qty||1,op=openD[p.id];return `<div class="pc${sel?' sel':''}" id="pc${p.id}"><div class="pimgw"><img class="pimg" src="${p.img}" alt="${p.name}" onerror="this.style.opacity=0"/><div class="pcheck">✓</div></div><div class="pbody"><div class="pname">${p.name}</div><div class="pw">${p.w}</div></div><div class="pdesc${op?' op':''}" id="pd${p.id}"><div class="pdin"><p class="pdtxt">${p.desc}</p><div class="facts"><div class="fact"><div class="fl">בישול</div><div class="fv">${p.cook}</div></div><div class="fact"><div class="fl">מתאים ל</div><div class="fv">${p.best}</div></div><div class="fact"><div class="fl">טעם</div><div class="fv">${p.taste}</div></div><div class="fact"><div class="fl">מנות</div><div class="fv">${p.serves}</div></div></div></div></div><div class="pfoot"><div><div class="pmain">€${p.price.toFixed(2)}</div><div class="punit">ל${p.unit}</div></div><div class="pacts"><button class="binfo" onclick="toggleD(${p.id})">${op?'סגור':'פרטים'}</button>${sel?`<div class="qty"><button class="qb" onclick="chQty(${p.id},-1)">−</button><span class="qn">${qty}</span><button class="qb" onclick="chQty(${p.id},1)">+</button></div>`:`<button class="badd" onclick="addItem(${p.id})">+ הוסף</button>`}</div></div></div>`;}
+function toggleD(id){openD[id]=!openD[id];const d=document.getElementById('pd'+id);if(d)d.classList.toggle('op');const pc=document.getElementById('pc'+id);if(pc){const b=pc.querySelector('.binfo');if(b)b.textContent=openD[id]?'סגור':'פרטים';}}
+function addItem(id){const p=findP(id);if(!p)return;cart[id]={...p,qty:1};rerender(id);updateFloat();setTimeout(()=>{if(!openD[id]){openD[id]=true;const d=document.getElementById('pd'+id);if(d)d.classList.add('op');}},50);}
+function chQty(id,d){if(!cart[id])return;cart[id].qty=Math.max(1,cart[id].qty+d);const s=document.getElementById('pc'+id)?.querySelector('.qn');if(s)s.textContent=cart[id].qty;updateFloat();}
+function removeItem(id){delete cart[id];const p=findP(id);if(p)rerender(p.id);updateFloat();renderReview();}
+function rerender(id){const p=findP(id);if(!p)return;const el=document.getElementById('pc'+id);if(!el)return;const wasOpen=openD[id];el.outerHTML=buildCard(p);if(wasOpen){openD[id]=true;const d=document.getElementById('pd'+id);if(d)d.classList.add('op');}}
+function findP(id){for(const a of Object.values(P)){const p=a.find(x=>x.id===id);if(p)return p;}return null;}
+function updateFloat(){const items=Object.values(cart),count=items.reduce((s,i)=>s+i.qty,0),total=items.reduce((s,i)=>s+i.price*i.qty,0);document.getElementById('fbadge').textContent=count;document.getElementById('fsub').textContent=count+' פריטים';document.getElementById('fprice').textContent='€'+total.toFixed(2);document.getElementById('flt').classList.toggle('vis',count>0);}
+function renderReview(){const items=Object.values(cart);if(!items.length){go(0);return;}const sub=items.reduce((s,i)=>s+i.price*i.qty,0);document.getElementById('rv').innerHTML=`<p class="slbl">הפריטים שלכם</p>`+items.map(i=>`<div class="ci"><img class="cithumb" src="${i.img}" alt="${i.name}" onerror="this.style.opacity=0"/><div style="flex:1;min-width:0"><div class="ciname">${i.name}</div><div class="cimeta">כמות: ${i.qty} × €${i.price.toFixed(2)}</div></div><div class="ciprice">€${(i.price*i.qty).toFixed(2)}</div><button class="cidel" onclick="removeItem(${i.id})">✕</button></div>`).join('')+`<div class="tcard"><div class="tr"><span class="trl">סכום ביניים</span><span class="trr">€${sub.toFixed(2)}</span></div><div class="tr"><span class="trl">משלוח</span><span class="trr">יאושר אישית</span></div><div class="tr"><span class="trgl">סה"כ</span><span class="trgr">€${sub.toFixed(2)}+</span></div></div>`;const btn=document.getElementById('continuebtn');if(savedName&&savedEmail)btn.textContent='שלח הזמנה בוואטסאפ';else btn.textContent='המשך';}
+function handleContinue(){if(savedName&&savedEmail)sendOrder(savedName,savedEmail);else go(3);}
+function handleSend(){const n=document.getElementById('fname').value.trim(),e=document.getElementById('femail').value.trim();if(!n){document.getElementById('fname').focus();return;}if(!e||!e.includes('@')){document.getElementById('femail').focus();return;}localStorage.setItem('smm_n',n);localStorage.setItem('smm_e',e);savedName=n;savedEmail=e;sendOrder(n,e);}
+function sendOrder(n,e){const items=Object.values(cart),total=items.reduce((s,i)=>s+i.price*i.qty,0),lines=items.map(i=>`• ${i.name}${i.qty>1?' ×'+i.qty:''} — €${(i.price*i.qty).toFixed(2)}`).join('\n'),msg=`הזמנה חדשה — סופר מיט מהדרין\n\nשם: ${n}\nאימייל: ${e}\n\nמוצרים:\n${lines}\n\nסה"כ מוצרים: €${total.toFixed(2)}\n(לא כולל משלוח)\n\nנא להשיב עם פרטי תשלום, עלות משלוח ואישור כתובת.`;window.open('https://wa.me/35797444640?text='+encodeURIComponent(msg),'_blank');document.getElementById('receipt').innerHTML=items.map(i=>`<div class="rrow"><span class="rrl">${i.name}${i.qty>1?' ×'+i.qty:''}</span><span class="rrr">€${(i.price*i.qty).toFixed(2)}</span></div>`).join('')+`<div class="rrow"><span class="rrgl">סה"כ מוצרים</span><span class="rrgr">€${total.toFixed(2)}</span></div>`;document.getElementById('flt').classList.remove('vis');go(4);}
+function reset(){cart={};openD={};if(savedName){const g=document.getElementById('greeting');g.textContent='שלום '+savedName+', מה תרצו להזמין היום?';g.style.display='block';}updateFloat();go(0);}
+</script>
+</body>
+</html>
